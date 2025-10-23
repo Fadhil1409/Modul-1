@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package calculator;
+
+service calculator {
+  rpc Add (AddRequest) returns (AddResponse);
+  rpc Subtract (SubRequest) returns (SubResponse);
+  rpc MultiplyStream (MultiplyRequest) returns (stream MultiplyResponse);
+  rpc Average (stream Number) returns (AverageResponse);
+  rpc Max (stream Number) returns (stream MaxResponse);
+}
+
+message AddRequest {
+  int32 a = 1;
+  int32 b = 2;
+}
+
+message AddResponse {
+  int32 result = 1;
+}
+
+message SubRequest {
+  int32 a = 1;
+  int32 b = 2;
+}
+
+message SubResponse {
+  int32 result = 1;
+}
+
+message MultiplyRequest {
+  int32 number = 1;
+}
+
+message MultiplyResponse {
+  int32 step = 1;
+  int32 result = 2;
+}
+
+message Number {
+  int32 value = 1;
+}
+
+message AverageResponse {
+  double average = 1;
+}
+
+message MaxResponse {
+  int32 maxValue = 1;
+}
